@@ -80,20 +80,20 @@
     "shopeeLink": "https://s.shopee.ph/1gLPxxcnkw"
   },
   {
-    "id": "evo-gt-pro-carbon4",
-    "category": "accessories",
-    "badge": "Accessories",
-    "name": "EVO GT-PRO Carbon Series Full Face Dual Visor Helmet",
-    "price": "₱853",
-    "shortDesc": "Dual-visor daily helmet with a snug fit and solid airflow.",
-    "fullDesc": "A reliable everyday full-face helmet built with a dual-visor system and a free clear lens included in the box. Great balance of airflow, padding comfort, and clean styling for daily commutes or weekend rides.",
+    "id": "gille-ff898-atavistic",
+    "category": "helmets",
+    "badge": "Helmets",
+    "name": "GILLE FF898 ATAVISTIC Plain Single Visor Retro Full Face Motorcycle Helmet",
+    "price": "₱5,219",
+    "shortDesc": "Wide Angle Panoramic and All-Weather visor shields.",
+    "fullDesc": "A reliable everyday full-face helmet built with All-Weather visor shields and a free Smoke Lens included in the box. Great balance of airflow, padding comfort, and wide angle vision for daily commutes or weekend rides.",
     "highlights": [
-      "Dual-visor setup (includes free clear lens)",
+      "All-Weather visor (includes free Smoke Lens)",
       "Comfortable inner padding for daily rides",
-      "Good ventilation and snug full-face fit"
+      "Dual certified protection and wide angle panoramic view"
     ],
-    "image": "images/evo-gt-pro-carbon.jpg",
-    "shopeeLink": "https://s.shopee.ph/9KkqhgPKXy"
+    "image": "images/gille-ff898-atavistic.webp",
+    "shopeeLink": "https://s.shopee.ph/9V4HJCiU5I"
   },
   {
     "id": "evo-gt-pro-carbon5",
