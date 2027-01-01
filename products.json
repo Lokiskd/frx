@@ -96,19 +96,20 @@
     "shopeeLink": "https://s.shopee.ph/9V4HJCiU5I"
   },
   {
-    "id": "evo-gt-pro-carbon5",
-    "category": "intercoms",
-    "badge": "Intercoms",
-    "name": "EVO GT-PRO Carbon Series Full Face Dual Visor Helmet",
-    "price": "₱532",
-    "shortDesc": "Dual-visor daily helmet with a snug fit and solid airflow.",
-    "fullDesc": "A reliable everyday full-face helmet built with a dual-visor system and a free clear lens included in the box. Great balance of airflow, padding comfort, and clean styling for daily commutes or weekend rides.",
+    "id": "spyder-spike-2-p-s0-v3",
+    "category": "helmets",
+    "badge": "Helmets",
+    "name": "SPYDER SPIKE 2 P S0 V3 NPR Full Face Single Visor Motorcycle Helmet",
+    "price": "₱3,295",
+    "shortDesc": "Full face single visor daily helmet with a scratch resistant polycarbonate.",
+    "fullDesc": "A reliable everyday full-face helmet built with a single-visor system and a free clear visor included in the box. Great balance of airflow, padding comfort, and clean styling for daily commutes or weekend rides.",
     "highlights": [
-      "Dual-visor setup (includes free clear lens)",
+      "Single-visor setup (includes free clear lens)",
       "Comfortable inner padding for daily rides",
-      "Good ventilation and snug full-face fit"
+      "Optical grade visor clarity",
+      "Scratch resistant Polycarbonate",
     ],
-    "image": "images/evo-gt-pro-carbon.jpg",
-    "shopeeLink": "https://s.shopee.ph/9KkqhgPKXy"
+    "image": "images/spyder-spike-2-o-s0-v3.webp",
+    "shopeeLink": "https://s.shopee.ph/W9SbeVZ8T"
   }
 ]
