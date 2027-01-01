@@ -32,20 +32,20 @@
     "shopeeLink": "https://s.shopee.ph/9KkqhgPKXy"
   },
   {
-    "id": "evo-gt-pro-carbon1",
+    "id": "freedconn-intercomm-fxplus",
     "category": "intercoms",
     "badge": "Intercoms",
-    "name": "EVO GT-PRO Carbon Series",
-    "price": "₱53",
-    "shortDesc": "Dual-visor daily helmet with a snug fit and solid airflow.",
-    "fullDesc": "A reliable everyday full-face helmet built with a dual-visor system and a free clear lens included in the box. Great balance of airflow, padding comfort, and clean styling for daily commutes or weekend rides.",
+    "name": "FreedConn Intercomm FX Plus",
+    "price": "₱6,600",
+    "shortDesc": "Intercomm with Bluetooth 5.0 and up to 1.5 KM range connection",
+    "fullDesc": "A reliable everyday intercomm with 33 hours talk time, up to 1.5 KM range and Music while talking",
     "highlights": [
-      "Dual-visor setup (includes free clear lens)",
-      "Comfortable inner padding for daily rides",
-      "Good ventilation and snug full-face fit"
+      "Long lasting battery life of up to 33 hrs",
+      "Compatibility with Non-MESH",
+      "Long range connection of up to 1.5 KM"
     ],
-    "image": "images/evo-gt-pro-carbon.jpg",
-    "shopeeLink": "https://s.shopee.ph/9KkqhgPKXy"
+    "image": "images/freedconn-fx-plus.jpg",
+    "shopeeLink": "https://s.shopee.ph/3g6TzeqydY"
   },
   {
     "id": "evo-gt-pro-carbon2",
