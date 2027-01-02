@@ -102,6 +102,16 @@
           return;
         }
         document.title = `${item.name} — FRX GEAR`;
+
+        // Log which exact product was viewed
+        gtag('event', 'view_item', {
+          items: [{
+            item_id: item.id,
+            item_name: item.name,
+            item_category: item.category
+          }]
+        });
+
         const list = (item.highlights || []).map(h => `<li>${h}</li>`).join('');
         container.innerHTML = `
           <div class="img-box">
@@ -113,10 +123,21 @@
             <div class="price">${item.price || ''}</div>
             <p class="desc">${item.fullDesc}</p>
             ${list ? `<ul>${list}</ul>` : ''}
-            <a href="${item.shopeeLink}" target="_blank" rel="noopener noreferrer" class="btn">Buy on Shopee →</a>
+            <a href="${item.shopeeLink}" target="_blank" rel="noopener noreferrer" class="btn" id="buy-btn">Buy on Shopee →</a>
             <p class="note">Affiliate link — We may earn a small commission at no extra cost to you.</p>
           </div>
         `;
+
+        // Log when someone clicks "Buy on Shopee"
+        document.getElementById('buy-btn').addEventListener('click', () => {
+          gtag('event', 'select_item', {
+            items: [{
+              item_id: item.id,
+              item_name: item.name,
+              item_category: item.category
+            }]
+          });
+        });
       });
   </script>
 </body>
