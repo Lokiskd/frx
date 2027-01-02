@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WLMJ2TTV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FRX GEAR — Motorcycle Peripherals</title>
@@ -42,17 +49,36 @@
     header h1 span { background: var(--accent-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     header p { color: var(--muted); font-size: 1rem; }
 
-    .tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 32px; flex-wrap: wrap; }
+    .controls { display: flex; justify-content: center; align-items: center; gap: 14px; margin-bottom: 32px; flex-wrap: wrap; }
+    .tabs { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
     .tab-btn { background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: 9px 20px; border-radius: 999px; cursor: pointer; font-size: 0.9rem; font-weight: 600; transition: all 0.2s ease; }
     .tab-btn:hover { border-color: var(--pink); color: var(--pink); }
     .tab-btn.active { background: var(--accent-grad); color: #ffffff; border-color: transparent; box-shadow: 0 4px 12px rgba(255, 30, 86, 0.22); }
+
+    .sort-wrap { display: flex; align-items: center; gap: 8px; }
+    .sort-label { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+    .sort-select {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .sort-select:hover, .sort-select:focus { border-color: var(--purple); }
 
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04); transition: transform 0.2s ease, box-shadow 0.2s ease; }
     .card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08); }
     .card img { width: 100%; height: 220px; object-fit: contain; background: #ffffff; padding: 12px; border-bottom: 1px solid var(--border); }
     .card-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
-    .badge { display: inline-block; align-self: flex-start; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; background: rgba(255, 30, 86, 0.1); color: var(--pink); }
+    .card-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .badge { display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 4px 10px; border-radius: 999px; background: rgba(255, 30, 86, 0.1); color: var(--pink); }
+    .price { font-size: 0.92rem; font-weight: 800; color: var(--text); }
     .card h3 { font-size: 1.02rem; font-weight: 700; margin-bottom: 6px; color: var(--text); }
     .card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 18px; flex: 1; }
     .btn { display: block; text-align: center; background: var(--accent-grad); color: #ffffff; text-decoration: none; padding: 11px 14px; border-radius: 10px; font-weight: 600; font-size: 0.92rem; transition: opacity 0.2s ease; }
@@ -81,11 +107,25 @@
       <p>Handpicked helmets, intercoms, and riding essentials linking directly to shop links</p>
     </header>
 
-    <div class="tabs">
-      <button class="tab-btn active" onclick="filterItems('all', this)">All Moto Gear</button>
-      <button class="tab-btn" onclick="filterItems('helmets', this)">Helmets</button>
-      <button class="tab-btn" onclick="filterItems('intercoms', this)">Intercoms</button>
-      <button class="tab-btn" onclick="filterItems('accessories', this)">Accessories</button>
+    <div class="controls">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="filterItems('all', this)">All Moto Gear</button>
+        <button class="tab-btn" onclick="filterItems('helmets', this)">Helmets</button>
+        <button class="tab-btn" onclick="filterItems('intercoms', this)">Intercoms</button>
+        <button class="tab-btn" onclick="filterItems('accessories', this)">Accessories</button>
+      </div>
+
+      <div class="sort-wrap">
+        <label for="sort-select" class="sort-label">Sort:</label>
+        <select id="sort-select" class="sort-select" onchange="changeSort(this.value)">
+          <option value="default">Featured</option>
+          <option value="category-asc">Category (A–Z)</option>
+          <option value="category-desc">Category (Z–A)</option>
+          <option value="price-asc">Price (Low → High)</option>
+          <option value="price-desc">Price (High → Low)</option>
+          <option value="name-asc">Name (A–Z)</option>
+        </select>
+      </div>
     </div>
 
     <div class="grid" id="product-grid"></div>
@@ -98,18 +138,57 @@
 
   <script>
     let allProducts = [];
+    let currentCategory = 'all';
+    let currentSort = 'default';
 
-    function renderProducts(category = 'all') {
+    function parsePrice(priceStr) {
+      const num = parseFloat(String(priceStr || '').replace(/[^0-9.]/g, ''));
+      return Number.isNaN(num) ? 0 : num;
+    }
+
+    function sortProducts(list, sortMode) {
+      const copy = [...list];
+      switch (sortMode) {
+        case 'category-asc':
+          return copy.sort((a, b) =>
+            (a.category || '').localeCompare(b.category || '') || a.name.localeCompare(b.name)
+          );
+        case 'category-desc':
+          return copy.sort((a, b) =>
+            (b.category || '').localeCompare(a.category || '') || a.name.localeCompare(b.name)
+          );
+        case 'price-asc':
+          return copy.sort((a, b) => parsePrice(a.price) - parsePrice(b.price));
+        case 'price-desc':
+          return copy.sort((a, b) => parsePrice(b.price) - parsePrice(a.price));
+        case 'name-asc':
+          return copy.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+        default:
+          return copy;
+      }
+    }
+
+    function renderProducts() {
       const grid = document.getElementById('product-grid');
-      const filtered = category === 'all'
+      const filtered = currentCategory === 'all'
         ? allProducts
-        : allProducts.filter(p => p.category === category);
+        : allProducts.filter(p => p.category === currentCategory);
 
-      grid.innerHTML = filtered.map(item => `
+      const sorted = sortProducts(filtered, currentSort);
+
+      if (!sorted.length) {
+        grid.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:var(--muted);">No gear found in this category yet.</p>';
+        return;
+      }
+
+      grid.innerHTML = sorted.map(item => `
         <a href="product.html?id=${item.id}" class="card" style="text-decoration:none; color:inherit;">
           <img src="${item.image}" alt="${item.name}">
           <div class="card-body">
-            <span class="badge">${item.badge}</span>
+            <div class="card-meta">
+              <span class="badge">${item.badge}</span>
+              ${item.price ? `<span class="price">${item.price}</span>` : ''}
+            </div>
             <h3>${item.name}</h3>
             <p>${item.shortDesc}</p>
             <span class="btn">View Details →</span>
@@ -119,16 +198,22 @@
     }
 
     function filterItems(category, btn) {
+      currentCategory = category;
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      renderProducts(category);
+      renderProducts();
+    }
+
+    function changeSort(sortMode) {
+      currentSort = sortMode;
+      renderProducts();
     }
 
     fetch('products.json?v=' + Date.now())
       .then(res => res.json())
       .then(data => {
         allProducts = data;
-        renderProducts('all');
+        renderProducts();
       });
   </script>
 </body>
